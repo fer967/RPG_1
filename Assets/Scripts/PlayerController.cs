@@ -38,6 +38,22 @@ public class PlayerController : MonoBehaviour
         animator = GetComponent<Animator>();
     }
 
+
+    // portal
+
+    void Start()
+    {
+        if (PlayerPrefs.HasKey("SpawnX") && PlayerPrefs.HasKey("SpawnY"))
+        {
+            float x = PlayerPrefs.GetFloat("SpawnX");
+            float y = PlayerPrefs.GetFloat("SpawnY");
+            transform.position = new Vector2(x, y);
+        }
+    }
+
+   
+
+
     private void OnEnable()
     {
         controls.Enable();
@@ -54,19 +70,21 @@ public class PlayerController : MonoBehaviour
         controls.Disable();
     }
 
+
     private void FixedUpdate()
     {
-        rb.MovePosition(rb.position + moveInput * moveSpeed * Time.fixedDeltaTime);
-
         if (moveInput != Vector2.zero)
-            lastMoveDir = moveInput; // guardamos la última dirección
+            lastMoveDir = moveInput;
+
+        rb.MovePosition(rb.position + moveInput * moveSpeed * Time.fixedDeltaTime);
 
         animator.SetFloat("Horizontal", moveInput.x);
         animator.SetFloat("Vertical", moveInput.y);
         animator.SetFloat("Speed", moveInput.sqrMagnitude);
-
-        rb.linearVelocity = moveInput * moveSpeed;
     }
+
+
+    
 
     private void OnAttack(InputAction.CallbackContext context)
     {
@@ -164,11 +182,7 @@ public class PlayerController : MonoBehaviour
     }
 
 
-    //public void ActivarEscudo()
-    //{
-    //    Debug.Log("🛡️ Escudo activado. Daño ignorado temporalmente.");
-    //    // Podés agregar un bool isShieldActive y temporizador
-    //}
+    
 
     public void OnInteract(InputAction.CallbackContext context)
     {
